@@ -1,0 +1,12 @@
+# Yosys Generic CMOS2 Synthesis Script for cpu_top
+# Note: sram_sp is blackboxed BEFORE hierarchy so it models standard ASIC SRAM macros.
+# Deleting t:*sram_sp* right before ltp -noff makes synchronous SRAM pins clean timing endpoints.
+read_verilog -sv -Irtl rtl/regfile.sv rtl/imm_gen.sv rtl/decoder.sv rtl/kogge_stone_adder32.sv rtl/alu.sv rtl/forwarding_unit.sv rtl/hazard_unit.sv rtl/branch_predictor.sv rtl/rv32i_core.sv rtl/sram_sp.sv rtl/dcache_2way.sv rtl/icache_dm.sv rtl/axi_lite_arbiter.sv rtl/cpu_top.sv
+blackbox sram_sp
+hierarchy -check -top cpu_top
+synth -top cpu_top -flatten
+abc -g cmos2
+opt -full
+stat
+delete t:*sram_sp*
+ltp -noff

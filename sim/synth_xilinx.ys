@@ -1,0 +1,5 @@
+# Yosys Xilinx 7-Series FPGA Synthesis Script for cpu_top
+read_verilog -sv -Irtl rtl/regfile.sv rtl/imm_gen.sv rtl/decoder.sv rtl/kogge_stone_adder32.sv rtl/alu.sv rtl/forwarding_unit.sv rtl/hazard_unit.sv rtl/branch_predictor.sv rtl/rv32i_core.sv rtl/sram_sp.sv rtl/dcache_2way.sv rtl/icache_dm.sv rtl/axi_lite_arbiter.sv rtl/cpu_top.sv
+hierarchy -check -top cpu_top
+synth_xilinx -family xc7 -top cpu_top -flatten
+stat
